@@ -412,7 +412,10 @@ private:
     if ( t.is_segment() ) { return false; }
 
 #if 1
-    CGAL_assertion( p.is_segment() || q.is_segment() );
+    // If p, q, and t are points, then both Voronoi circles pass through
+    // these three points. Hence they are the same circle, and the Voronoi
+    // edge is degenerate.
+    if ( p.is_point() && q.is_point() ) { return false; }
 
     if ( !(r.is_point() && s.is_point() && r.point()==s.point() ) &&
          !(r.is_segment() && s.is_segment() && r.source_of_supporting_site()==s.source_of_supporting_site()
