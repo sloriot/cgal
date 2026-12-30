@@ -412,9 +412,10 @@ private:
     if ( t.is_segment() ) { return false; }
 
 #if 1
-    // If p, q, and t are points, then both Voronoi circles pass through
-    // these three points. Hence they are the same circle, and the Voronoi
-    // edge is degenerate.
+    // t is a point on both Voronoi circles (p,q,r) and (q,p,s). If p and q are
+    // also points, both circles pass through the three distinct points p, q, t,
+    // so they are identical, whatever r and s are (points or segments).
+    // The Voronoi edge is then reduced to a point: its interior is empty.
     if ( p.is_point() && q.is_point() ) { return false; }
 
     if ( !(r.is_point() && s.is_point() && r.point()==s.point() ) &&
