@@ -325,7 +325,7 @@ public:
         s1 = CGAL_NTS sign(a1_);
 
         if (s0 == s1) return s0;
-        if (s0 == CGAL::ZERO) return s1;
+        if (s0 == CGAL::ZERO) return CGAL_NTS is_zero(root_) ? CGAL::ZERO : s1;
         if (s1 == CGAL::ZERO) return s0;
 
         // s0*s1=-1
@@ -614,9 +614,10 @@ CGAL::Comparison_result
   {
     // We take the sign of (b2*sqrt(c2) -  b1*sqrt(c1)), where both terms
     // have the same absolute value. The sign is equal to the sign of b2,
-    // unless both terms have the same sign, so the whole expression is 0.
+    // unless both terms are zero (the roots may be zero), or have the same
+    // sign, so the whole expression is 0.
     sign_right = CGAL::sign (y.a1_);
-    if (sign_right == CGAL::sign (a1_))
+    if (CGAL_NTS is_zero (y_sqr) || sign_right == CGAL::sign (a1_))
       sign_right = ZERO;
   }
 
